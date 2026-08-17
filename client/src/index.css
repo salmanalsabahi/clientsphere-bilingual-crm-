@@ -1,0 +1,261 @@
+/* ClientSphere Executive Ledger: Swiss editorial hierarchy, disciplined slate surfaces, and focused Sphere Blue activity signals. */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.973 0.004 248);
+  --foreground: oklch(0.25 0.035 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.035 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.035 250);
+  --primary: oklch(0.27 0.07 250);
+  --primary-foreground: oklch(0.98 0.005 250);
+  --secondary: oklch(0.95 0.012 240);
+  --secondary-foreground: oklch(0.33 0.04 250);
+  --muted: oklch(0.95 0.008 245);
+  --muted-foreground: oklch(0.51 0.025 250);
+  --accent: oklch(0.93 0.035 235);
+  --accent-foreground: oklch(0.31 0.07 245);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.89 0.01 245);
+  --input: oklch(0.89 0.01 245);
+  --ring: oklch(0.64 0.14 240);
+  --sidebar: oklch(0.27 0.07 250);
+  --sidebar-foreground: oklch(0.92 0.012 245);
+  --sidebar-primary: oklch(0.66 0.14 240);
+  --sidebar-primary-foreground: oklch(0.98 0.005 250);
+  --sidebar-accent: oklch(0.34 0.06 250);
+  --sidebar-accent-foreground: oklch(0.98 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.66 0.14 240);
+}
+
+* { border-color: var(--border); }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #F4F7FA;
+  color: #243B53;
+  font-family: "IBM Plex Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+button, input, select, textarea { font: inherit; }
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a[href], select:not(:disabled) { cursor: pointer; }
+
+::selection { background: #BDE4FE; color: #102B4E; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main > div > section, main > div > footer { animation: ledger-enter 360ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  main > div > section:nth-of-type(2) { animation-delay: 55ms; }
+  main > div > section:nth-of-type(3) { animation-delay: 95ms; }
+}
+
+@keyframes ledger-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #EEF2F6; }
+::-webkit-scrollbar-thumb { border: 3px solid #EEF2F6; border-radius: 10px; background: #B6C4D1; }
+::-webkit-scrollbar-thumb:hover { background: #91A4B6; }
+
+/* Executive Ledger refinement: reports use ink rules and precise corners instead of generic floating card softness. */
+[class*="rounded-[22px]"],
+[class*="rounded-[20px]"],
+[class*="rounded-[18px]"] {
+  border-radius: 0.6rem !important;
+  box-shadow: none !important;
+}
+
+main > div > section:first-child,
+main > section:first-of-type {
+  box-shadow: none !important;
+}
+
+main > div > section:first-child::after,
+main > section:first-of-type::after {
+  content: "";
+  position: absolute;
+  right: 2.25rem;
+  top: 1.65rem;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(16 43 78 / 20%);
+  outline: 1px solid rgb(38 150 232 / 35%);
+  outline-offset: 7px;
+  pointer-events: none;
+}
+
+main > div > section:first-child::before,
+main > section:first-of-type::before {
+  content: "";
+  position: absolute;
+  right: 3.25rem;
+  top: 2.65rem;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #2696E8;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 75%);
+  pointer-events: none;
+}
+
+main > div > section:first-child { border-left: 3px solid #102B4E !important; }
+main > div > section:nth-of-type(3), #customers { border-top: 2px solid #102B4E !important; }
+
+img[src*="clientsphere-hero-orbit"], img[src*="clientsphere-activity-arch"] {
+  filter: saturate(0.72) contrast(0.94);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.font-\[Space_Grotesk\] { font-family: "IBM Plex Sans Arabic", "Space Grotesk", sans-serif !important; }
+
+[dir="ltr"] { font-family: "DM Sans", "IBM Plex Sans Arabic", sans-serif; unicode-bidi: plaintext; }
+
+/* Arabic interface layout: maintain directional logic without changing numerical and company-record reading order. */
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] .sm\:text-right { text-align: left; }
+html[dir="rtl"] .md\:text-left { text-align: right; }
+
+@media (min-width: 1280px) {
+  html[dir="rtl"] .xl\:grid-cols-\[minmax\(0\,1\.42fr\)_minmax\(330px\,0\.58fr\)\] { grid-template-columns: minmax(330px, 0.58fr) minmax(0, 1.42fr); }
+  html[dir="rtl"] .xl\:grid-cols-\[minmax\(0\,1fr\)_330px\] { grid-template-columns: 330px minmax(0, 1fr); }
+}
+
+/* Ledger refinement: rules carry the hierarchy; color remains a semantic signal, not surface decoration. */
+#customers tbody tr:first-child td,
+#pipeline > div > div > div:first-child,
+main > section:first-of-type + div > section > article:first-child {
+  border-top-color: #102B4E;
+}
+
+#pipeline > div > div > div {
+  border-radius: 0.45rem;
+  box-shadow: none;
+}
+
+#pipeline article {
+  border-radius: 0.35rem;
+  box-shadow: none;
+}
+
+#customers .bg-emerald-500 { background-color: #2696E8; }
+#customers .text-emerald-600 { color: #12609E; }
+
+main > section:first-of-type + div > section > article,
+main > section:first-of-type + div > aside > article {
+  box-shadow: none !important;
+}
+
+/* Bilingual command-desk pass: larger editorial landmarks and repeated orbit geometry tie utility views to the brand system. */
+main h1.font-\[Space_Grotesk\] {
+  font-weight: 700 !important;
+  letter-spacing: -0.085em !important;
+}
+
+#customers, #pipeline {
+  position: relative;
+}
+
+#customers {
+  border-top: 2px solid #102B4E !important;
+}
+
+#customers::after, #pipeline::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgb(16 43 78 / 24%);
+  outline: 1px solid rgb(38 150 232 / 44%);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+#customers::after { top: 0.95rem; }
+#pipeline::after { top: 1.3rem; }
+html[dir="rtl"] #customers::after, html[dir="rtl"] #pipeline::after { left: 1.45rem; }
+html[dir="ltr"] #customers::after, html[dir="ltr"] #pipeline::after { right: 1.45rem; }
+
+#customers::before, #pipeline::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #2696E8;
+  pointer-events: none;
+}
+
+#customers::before { top: 1.65rem; }
+#pipeline::before { top: 2rem; }
+html[dir="rtl"] #customers::before, html[dir="rtl"] #pipeline::before { left: 2.1rem; }
+html[dir="ltr"] #customers::before, html[dir="ltr"] #pipeline::before { right: 2.1rem; }
+
+#pipeline > div > div > div {
+  border-top: 2px solid #B8C6D3;
+}
+
+#pipeline > div > div > div:has(article) {
+  background-image: linear-gradient(to bottom, rgb(16 43 78 / 0.025), transparent 88px);
+}
+
+h1.font-\[Space_Grotesk\],
+h2.font-\[Space_Grotesk\],
+p.font-\[Space_Grotesk\] {
+  letter-spacing: -0.075em !important;
+}
+
+@media (min-width: 640px) {
+  main > div > section:first-child h1 { font-size: 3.1rem !important; line-height: 0.98 !important; }
+  main > section:first-of-type h1 { font-size: 2.35rem !important; line-height: 0.98 !important; }
+}
